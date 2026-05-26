@@ -1,0 +1,8 @@
+{
+    "name": "ramar/lib/money",
+    "dependencies": {
+        "disk": [
+            "ramar/lib/test"
+        ]
+    }
+}
