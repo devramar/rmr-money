@@ -28,6 +28,34 @@ public final class Money
     --===----------
     */
 
+
+    /// Creates a currency-less $0.00 money.
+    ///
+    /// @return New money instance.
+    public static Money Zero()
+    {
+        return Money.Of("0", (Currency)null);
+    }
+
+
+    /// Creates a $0.00 money from a currency.
+    ///
+    /// @param currency JDK currency, or `null` for currency-less money.
+    /// @return New money instance.
+    public static Money Zero(Currency currency)
+    {
+        return Money.Of("0", currency);
+    }
+
+    /// Creates a $0.00 money from a currency code.
+    ///
+    /// @param currencyCode ISO 4217 currency code, or `null` for currency-less money.
+    /// @return New money instance.
+    public static Money Zero(String currencyCode)
+    {
+        return Money.Of("0", Currencies.Get(currencyCode));
+    }
+
     /// Creates currency-less money.
     ///
     /// @param value Decimal money value.
@@ -279,6 +307,8 @@ public final class Money
 
         return Money.Of(rawAmount.divide(rawDivisor, scale, roundingMode), currency);
     }
+
+
 
     /* Accessors
     --===----------
